@@ -85,11 +85,15 @@ Because `probability=False`, the model uses `predict()` for class labels and `de
 EduGuard/
 ├── .streamlit/config.toml            # Theme & chart color configuration
 ├── artifacts/                        # Verified production SVM, preprocessor & data.csv
+├── dataset/                          # Original UCI dataset & CC BY 4.0 documentation
 ├── models/
 │   ├── EduGuard_Phase3_Preprocessed/ # Phase 3 train/test splits & preprocessors
 │   ├── EduGuard_Phase4_Results/      # Phase 4 benchmarking outputs
 │   └── EduGuard_Phase5_Results/      # Phase 5 reports, comparisons & 885 test predictions
 ├── notebooks/                        # Completed Jupyter notebooks (Phases 1–5)
+├── presentation/                     # 20-slide PowerPoint presentation & README
+├── reports/                          # Final Project Report (Markdown & PDF)
+├── screenshots/                      # Genuine live Streamlit application screenshots
 ├── src/
 │   ├── artifacts.py                  # Cached read-only loaders
 │   ├── validation.py                 # Schema derivation, normalization & consistency checks
@@ -120,7 +124,19 @@ python -m venv .venv
 
 ## Screenshots
 
-No static screenshots are currently committed to the repository. Run the application locally using the command above to explore all six interactive dashboard modules.
+Genuine captures from the live running Streamlit application:
+
+| Overview Dashboard | Individual Student Assessment |
+|---|---|
+| ![Overview Dashboard](screenshots/01_overview_dashboard.png) | ![Individual Student Assessment](screenshots/02_individual_assessment.png) |
+
+| Batch Student Assessment | Academic Risk Analysis |
+|---|---|
+| ![Batch Student Assessment](screenshots/03_batch_assessment.png) | ![Academic Risk Analysis](screenshots/04_academic_risk_analysis.png) |
+
+| Student Insights | Model Performance |
+|---|---|
+| ![Student Insights](screenshots/05_student_insights.png) | ![Model Performance](screenshots/06_model_performance.png) |
 
 ---
 
