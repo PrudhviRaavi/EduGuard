@@ -1,0 +1,8 @@
+Item,Result
+Selected Model,Baseline Support Vector Machine
+Selected Scenario,First Semester
+Baseline Test Macro F1,0.6660811798658322
+Tuned Test Macro F1,0.6564986392379126
+Baseline CV Macro F1,0.6776
+Tuned CV Macro F1,0.6836
+Best Tuned Parameters,"{'C': 10, 'class_weight': 'balanced', 'gamma': 0.01, 'kernel': 'rbf'}"
