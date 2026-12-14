@@ -122,6 +122,28 @@ python -m venv .venv
 
 ---
 
+## Streamlit Community Cloud Deployment
+
+1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) and click **New app**.
+2. Select:
+   - **Repository:** `PrudhviRaavi/EduGuard`
+   - **Branch:** `main`
+   - **Main file path:** `streamlit_app.py`
+3. Open **Advanced settings** and set **Python version** to **3.13** (to match `scikit-learn==1.6.1` and the serialized `.joblib` artifacts).
+4. Ensure the following required files are present on `main`:
+   - `streamlit_app.py`, `requirements.txt`, `.streamlit/config.toml`
+   - `artifacts/baseline_best_model.joblib`, `artifacts/first_semester_preprocessor.joblib`, `artifacts/first_semester_feature_names.csv`, `artifacts/data.csv`, `artifacts/feature_importance.csv`, `artifacts/phase5_summary.csv`
+   - `models/EduGuard_Phase5_Results/` evaluation CSVs
+5. Click **Deploy**. No secrets or API keys are required.
+
+### Troubleshooting
+
+- **`_RemainderColsList` or `InconsistentVersionWarning` error:** Verify `scikit-learn==1.6.1` and Python `3.13` are active in the deployment environment.
+- **Startup Artifact Verification Failed:** Confirm `artifacts/` and `models/EduGuard_Phase5_Results/` are committed and intact on the `main` branch.
+- **CSV Upload Rejected:** Ensure uploaded batch CSVs are under `25 MB` (`50,000` rows max) and include all `30` First Semester columns.
+
+---
+
 ## Screenshots
 
 Genuine captures from the live running Streamlit application:

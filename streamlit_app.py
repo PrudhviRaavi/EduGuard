@@ -4,11 +4,22 @@ from __future__ import annotations
 
 import streamlit as st
 
+from src.artifacts import verify_startup_artifacts
+
 st.set_page_config(
     page_title="EduGuard – Student Academic Success & Dropout Risk Prediction",
     page_icon=":material/school:",
     layout="wide",
 )
+
+try:
+    feature_count, classes = verify_startup_artifacts()
+except Exception as exc:
+    st.error(
+        f"EduGuard could not initialize its ML pipeline: {exc}",
+        title="Startup Artifact Verification Failed",
+    )
+    st.stop()
 
 pages = [
     st.Page(
@@ -55,7 +66,8 @@ page = st.navigation(pages, position="sidebar")
 with st.sidebar:
     st.caption("EduGuard ML System")
     st.caption("Model: Baseline SVM (First Semester)")
-    st.caption("Features: 30 raw -> 245 transformed")
+    st.caption(f"Features: 30 raw -> {feature_count} transformed")
+    st.caption("Classes: " + ", ".join(classes))
 
 st.title(page.title, icon=page.icon)
 page.run()

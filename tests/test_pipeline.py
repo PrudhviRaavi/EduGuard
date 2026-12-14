@@ -10,6 +10,7 @@ import pandas as pd
 from sklearn.metrics import confusion_matrix
 from streamlit.testing.v1 import AppTest
 
+from src.artifacts import _require_file, verify_startup_artifacts
 from src.charts import CLASS_ORDER, aggregate_feature_importance
 from src.explanations import build_student_assessment_summary
 from src.predictor import ALLOWED_CLASSES, EXPECTED_FEATURE_COUNT, predict_students
@@ -148,6 +149,13 @@ class TestEduGuardPipeline(unittest.TestCase):
         reset_btn.click().run()
         self.assertFalse(at.exception)
         self.assertEqual(at.session_state["ind_active_source"], "Cohort median/mode defaults")
+
+    def test_startup_artifact_verification_and_missing_file_guard(self) -> None:
+        feat_count, classes = verify_startup_artifacts()
+        self.assertEqual(feat_count, EXPECTED_FEATURE_COUNT)
+        self.assertEqual(classes, ALLOWED_CLASSES)
+        with self.assertRaises(FileNotFoundError):
+            _require_file(ARTIFACTS / "nonexistent_artifact.joblib", "missing test artifact")
 
     def test_all_six_pages_render_without_exception(self) -> None:
         page_paths = [

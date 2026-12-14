@@ -17,6 +17,8 @@ from src.validation import build_feature_schema, validate_batch_dataframe
 
 PREVIEW_ROW_LIMIT = 500
 CHUNK_SIZE = 1000
+MAX_UPLOAD_MB = 25
+MAX_BATCH_ROWS = 50_000
 
 st.caption(
     "Upload a CSV file containing First Semester student records to validate the schema "
@@ -47,7 +49,7 @@ with st.container(border=True):
 uploaded_file = st.file_uploader(
     "Upload student records CSV",
     type=["csv"],
-    help="Supports comma-delimited or semicolon-delimited CSV files.",
+    help=f"Supports comma- or semicolon-delimited CSV files up to {MAX_UPLOAD_MB} MB ({MAX_BATCH_ROWS:,} rows max).",
 )
 
 if uploaded_file is None:
@@ -56,6 +58,14 @@ if uploaded_file is None:
         title="No file uploaded yet",
     )
 else:
+    file_size_mb = uploaded_file.size / (1024 * 1024)
+    if file_size_mb > MAX_UPLOAD_MB:
+        st.error(
+            f"Uploaded file is {file_size_mb:.2f} MB, exceeding the {MAX_UPLOAD_MB} MB limit.",
+            title="File Size Limit Exceeded",
+        )
+        st.stop()
+
     sep = st.segmented_control(
         "CSV delimiter",
         options=["Auto-detect", "Comma (,)", "Semicolon (;)"],
@@ -74,6 +84,13 @@ else:
         st.stop()
     except Exception as exc:
         st.error(f"Could not parse the uploaded CSV file: {exc}", title="CSV Parse Error")
+        st.stop()
+
+    if len(raw_df) > MAX_BATCH_ROWS:
+        st.error(
+            f"Uploaded CSV contains {len(raw_df):,} rows, exceeding the {MAX_BATCH_ROWS:,}-row batch limit.",
+            title="Batch Row Limit Exceeded",
+        )
         st.stop()
 
     aligned_df, errors, warnings = validate_batch_dataframe(raw_df, schema)
